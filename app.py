@@ -44,11 +44,11 @@ def build_schema_obj(raw):
     )
 
 def to_jsonld(obj):
-
-    raw = msgspec.json.encode(obj)
-
-    data = json.loads(raw.decode())
-
+    # 1) Raw encode with msgspec (no indent support)
+    raw_bytes = msgspec.json.encode(obj)
+    # 2) Parse into Python structure
+    data = json.loads(raw_bytes.decode())
+    # 3) Pretty-print with indent
     return json.dumps(data, indent=2)
 
 # Streamlit UI
